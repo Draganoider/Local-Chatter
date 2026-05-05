@@ -1,0 +1,35 @@
+[project]
+name = "local-chatter"
+version = "0.1.0"
+description = "Two-person LAN voice call over a phone hotspot."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Draganoider" }]
+keywords = ["voice", "voip", "lan", "udp", "sounddevice"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Communications :: Internet Phone",
+]
+dependencies = [
+    "sounddevice>=0.4.6",
+    "numpy>=1.26",
+    "webrtcvad-wheels>=2.0.14",
+    "customtkinter>=5.2",
+]
+
+[project.scripts]
+local-chatter = "local_chatter.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
